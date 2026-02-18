@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nexflow.io/schemas/workflow-dsl-v1.json",
+  "title": "Nexflow Workflow DSL",
+  "description": "Schema for Nexflow workflow definitions (DSL v1)",
+  "type": "object",
+  "required": ["name", "version", "start", "steps"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "description": { "type": "string" },
+    "start": { "type": "string", "minLength": 1 },
+    "steps": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/Step" }
+    }
+  },
+  "$defs": {
+    "Step": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["task", "decision", "wait", "end", "aiDecision"] },
+        "task": { "type": "string" },
+        "retry": { "$ref": "#/$defs/Retry" },
+        "onSuccess": { "type": "string" },
+        "onFailure": { "type": "string" },
+        "expression": { "type": "string" },
+        "onTrue": { "type": "string" },
+        "onFalse": { "type": "string" },
+        "duration": { "type": "string", "description": "ISO-8601 duration e.g. PT5M" },
+        "event": { "type": "string" },
+        "next": { "type": "string" },
+        "status": { "type": "string" },
+        "promptKey": { "type": "string" },
+        "confidenceThreshold": { "type": "number", "minimum": 0, "maximum": 1 },
+        "onHighConfidence": { "type": "string" },
+        "onLowConfidence": { "type": "string" }
+      }
+    },
+    "Retry": {
+      "type": "object",
+      "properties": {
+        "maxAttempts": { "type": "integer", "minimum": 1 },
+        "backoffSeconds": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
