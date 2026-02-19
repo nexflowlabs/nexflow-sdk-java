@@ -6,8 +6,10 @@ import lombok.Data;
 import java.util.Map;
 
 /**
- * Pure model for the Workflow DSL v1.
- * Used by SDK for building/validating workflows; engine deserializes the same JSON shape.
+ * Pure model for the Workflow DSL v1 (legacy/alternate object-based shape).
+ * Used by the SDK for building and validating workflow definitions. The engine loads workflows
+ * from the database (workflow_definition, workflow_step_definition with config_json, branches_json)
+ * and uses the registry-driven execution model; this model is for tooling and validation.
  */
 @Data
 public class WorkflowDefinitionModel {

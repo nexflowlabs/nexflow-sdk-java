@@ -20,7 +20,7 @@
       "type": "object",
       "required": ["type"],
       "properties": {
-        "type": { "enum": ["task", "decision", "wait", "end", "aiDecision"] },
+        "type": { "enum": ["task", "decision", "wait", "end", "aiDecision", "script"] },
         "task": { "type": "string" },
         "retry": { "$ref": "#/$defs/Retry" },
         "onSuccess": { "type": "string" },
@@ -35,7 +35,9 @@
         "promptKey": { "type": "string" },
         "confidenceThreshold": { "type": "number", "minimum": 0, "maximum": 1 },
         "onHighConfidence": { "type": "string" },
-        "onLowConfidence": { "type": "string" }
+        "onLowConfidence": { "type": "string" },
+        "code": { "type": "string", "description": "Script source (e.g. JavaScript)" },
+        "timeoutMs": { "type": "integer", "minimum": 1, "description": "Script timeout in ms" }
       }
     },
     "Retry": {

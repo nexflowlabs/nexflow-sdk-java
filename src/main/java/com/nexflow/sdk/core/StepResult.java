@@ -59,10 +59,11 @@ public final class StepResult {
     }
 
     /**
-     * Pause the workflow until an external event (e.g. webhook) resumes it.
-     * The engine will persist a wait record keyed by waitToken so the webhook can resume by token.
+     * Pause the workflow until an external event resumes it.
+     * The engine persists a wait record keyed by waitToken. Resume via
+     * {@code POST /api/v1/workflows/resume/{waitToken}} (optional body with outcome for branching).
      *
-     * @param waitToken unique token for this wait (used by webhook to resume)
+     * @param waitToken unique token for this wait (used by the resume API)
      * @param metadata  optional data to merge into execution context when pausing (can be null)
      */
     public static StepResult waitForEvent(String waitToken, Map<String, Object> metadata) {
