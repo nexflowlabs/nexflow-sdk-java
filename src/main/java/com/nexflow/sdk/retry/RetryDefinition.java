@@ -1,9 +1,12 @@
 package com.nexflow.sdk.retry;
 
+import lombok.Getter;
+
 /**
  * Data-only definition for step retry behavior.
  * Retry execution logic is implemented by the engine, not the SDK.
  */
+@Getter
 public final class RetryDefinition {
 
     private final int maxAttempts;
@@ -18,13 +21,5 @@ public final class RetryDefinition {
         }
         this.maxAttempts = maxAttempts;
         this.backoffMillis = backoffMillis;
-    }
-
-    public int getMaxAttempts() {
-        return maxAttempts;
-    }
-
-    public long getBackoffMillis() {
-        return backoffMillis;
     }
 }

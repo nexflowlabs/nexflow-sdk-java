@@ -1,5 +1,7 @@
 package com.nexflow.sdk.plugin;
 
+import lombok.Getter;
+
 import java.util.Collections;
 import java.util.List;
 
@@ -7,6 +9,7 @@ import java.util.List;
  * Contract for a Nexflow plugin (custom steps).
  * Engine uses this to validate compatibility and to resolve step implementations by class name.
  */
+@Getter
 public final class PluginMetadata {
 
     private final String name;
@@ -33,15 +36,8 @@ public final class PluginMetadata {
         this.steps = steps != null ? List.copyOf(steps) : Collections.emptyList();
     }
 
-    public String getName() { return name; }
-    public String getVersion() { return version; }
-    public String getDescription() { return description; }
-    /** Minimum engine version (inclusive), e.g. "1.0.0". Semantic versioning recommended. */
-    public String getEngineVersionMin() { return engineVersionMin; }
-    /** Maximum engine version (inclusive), e.g. "2.0.0". */
-    public String getEngineVersionMax() { return engineVersionMax; }
-    /** Minimum SDK version (inclusive) this plugin was built with. */
-    public String getSdkVersionMin() { return sdkVersionMin; }
     /** Step descriptors (name + class name) this plugin provides. Immutable. */
-    public List<StepDescriptor> getSteps() { return Collections.unmodifiableList(steps); }
+    public List<StepDescriptor> getSteps() {
+        return Collections.unmodifiableList(steps);
+    }
 }

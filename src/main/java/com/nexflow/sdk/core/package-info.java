@@ -10,6 +10,7 @@
  *       {@link com.nexflow.sdk.core.StepResult#failure() failure},
  *       {@link com.nexflow.sdk.core.StepResult#retry() retry},
  *       {@link com.nexflow.sdk.core.StepResult#branch(String) branch}).</li>
+ *   <li>{@link com.nexflow.sdk.core.WorkflowStep#getName() getName()} identifies the step for registry lookup; override for a stable DSL name.</li>
  *   <li>Steps are deterministic with respect to the context they receive; the engine controls retries and persistence.</li>
  * </ul>
  *

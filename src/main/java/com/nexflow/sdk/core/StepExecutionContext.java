@@ -1,5 +1,7 @@
 package com.nexflow.sdk.core;
 
+import lombok.Getter;
+
 import java.util.Collections;
 import java.util.Map;
 
@@ -7,6 +9,7 @@ import java.util.Map;
  * Immutable context passed to a step at execution time.
  * Includes execution identity, workflow name, tenant, retry count, inputs, and DSL step config.
  */
+@Getter
 public final class StepExecutionContext {
 
     private final String executionId;
@@ -32,12 +35,13 @@ public final class StepExecutionContext {
         this.stepConfig = stepConfig == null ? Map.of() : Map.copyOf(stepConfig);
     }
 
-    public String getExecutionId() { return executionId; }
-    public String getWorkflowName() { return workflowName; }
-    public String getTenantId() { return tenantId; }
-    public int getRetryCount() { return retryCount; }
     /** Immutable copy of inputs. */
-    public Map<String, Object> getInputs() { return Collections.unmodifiableMap(inputs); }
+    public Map<String, Object> getInputs() {
+        return Collections.unmodifiableMap(inputs);
+    }
+
     /** Immutable copy of step DSL config for this step. */
-    public Map<String, Object> getStepConfig() { return Collections.unmodifiableMap(stepConfig); }
+    public Map<String, Object> getStepConfig() {
+        return Collections.unmodifiableMap(stepConfig);
+    }
 }
