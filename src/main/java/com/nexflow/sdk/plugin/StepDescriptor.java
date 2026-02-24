@@ -1,10 +1,13 @@
 package com.nexflow.sdk.plugin;
 
+import lombok.Getter;
+
 import java.util.regex.Pattern;
 
 /**
  * Binds a step name to its implementation class for plugin loading.
  */
+@Getter
 public final class StepDescriptor {
 
     private static final Pattern NAME_PATTERN = Pattern.compile("^[a-zA-Z][a-zA-Z0-9_]*$");
@@ -29,7 +32,4 @@ public final class StepDescriptor {
             throw new IllegalArgumentException("Invalid step name: " + name + ". Use [a-zA-Z][a-zA-Z0-9_]*");
         }
     }
-
-    public String getName() { return name; }
-    public String getClassName() { return className; }
 }

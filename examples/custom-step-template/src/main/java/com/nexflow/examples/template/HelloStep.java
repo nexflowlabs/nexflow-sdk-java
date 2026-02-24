@@ -8,8 +8,14 @@ import java.util.Map;
 
 /**
  * Example custom step: echoes a greeting from input "name".
+ * getType() must match the step_type used in the engine workflow definition (e.g. hello_step).
  */
 public class HelloStep implements WorkflowStep {
+
+    @Override
+    public String getType() {
+        return "hello_step";
+    }
 
     @Override
     public StepResult execute(StepExecutionContext context) {

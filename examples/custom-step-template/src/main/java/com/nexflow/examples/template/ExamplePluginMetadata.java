@@ -7,7 +7,9 @@ import java.util.List;
 
 /**
  * Plugin metadata for the custom-step-template example.
- * Engine uses this for compatibility checks and step registration (name → class binding).
+ * Engine uses this for compatibility checks and step registration (step name → class binding).
+ * The step name ({@code hello_step}) must match {@code step_type} in the engine's workflow
+ * definition (e.g. workflow_step_definition.step_type) when the workflow uses this step.
  */
 public final class ExamplePluginMetadata {
 

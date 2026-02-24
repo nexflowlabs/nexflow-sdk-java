@@ -1,12 +1,16 @@
 package com.nexflow.sdk.version;
 
-import java.util.Objects;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+
 import java.util.regex.Pattern;
 
 /**
  * Semantic version (major.minor.patch) for compatibility checks.
  * Version strings must follow semantic versioning (e.g. 1.0.0); no leading "v".
  */
+@Getter
+@EqualsAndHashCode
 public final class Version {
 
     private static final Pattern SEMVER = Pattern.compile("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$");
@@ -61,25 +65,8 @@ public final class Version {
         return patch <= other.patch;
     }
 
-    public int getMajor() { return major; }
-    public int getMinor() { return minor; }
-    public int getPatch() { return patch; }
-
     @Override
     public String toString() {
         return major + "." + minor + "." + patch;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Version version = (Version) o;
-        return major == version.major && minor == version.minor && patch == version.patch;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(major, minor, patch);
     }
 }
